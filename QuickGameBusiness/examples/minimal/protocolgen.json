@@ -1,0 +1,12 @@
+{
+  "proto_root": "api/client/v1",
+  "module": "example.local/minimal",
+  "state_import": "example.local/minimal/internal/game/state",
+  "state_type": "State",
+  "business_dir": "internal/game",
+  "routes_dir": "internal/game",
+  "routes_package": "game",
+  "exclude": [
+    "game.proto"
+  ]
+}

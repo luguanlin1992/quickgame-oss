@@ -1,0 +1,10 @@
+.DS_Store
+/bin/
+.env
+.env_client
+*.pem
+*.key
+coverage.out
+/QuickGameBusiness/instances/*.env
+/QuickGameBusiness/instances/scene-server/*.env
+/client/godot/.godot/

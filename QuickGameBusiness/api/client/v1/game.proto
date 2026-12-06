@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package game.client.v1;
+option go_package = "example.local/demo/gen/client/v1;gamev1";
+
+// Command 仅保留框架登录命令；业务命令号由各模块协议注释生成。
+enum Command {
+  COMMAND_UNSPECIFIED = 0;
+  COMMAND_LOGIN = 1;
+}
+
+// Code 是稳定业务结果码。
+enum Code {
+  CODE_OK = 0;
+  CODE_NOT_FOUND = 10;
+  CODE_INSUFFICIENT_FUNDS = 11;
+  CODE_INVENTORY_FULL = 12;
+}
+
+// PushCommand 使用独立推送编号空间，不参与请求响应配对。
+enum PushCommand { PUSH_UNSPECIFIED = 0; PUSH_NOTICE = 5001; PUSH_SCENE_SNAPSHOT = 5002; PUSH_SCENE_PATCH = 5003; }
+
+// NoticePush 是服务端主动通知，不产生配对响应。
+message NoticePush {
+  uint32 from_realm_id = 1;
+  int64 from_player_id = 2; // 来源由服务端认证身份产生，后台通知可为零。
+  string text = 3;
+}

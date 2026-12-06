@@ -1,0 +1,6 @@
+{
+  "excel_dir": "source",
+  "json_dir": "../.generated/excelgen/data",
+  "go_dir": "../.generated/excelgen/tables",
+  "go_package": "tables"
+}

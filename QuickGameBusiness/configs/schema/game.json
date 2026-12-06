@@ -1,0 +1,35 @@
+{
+  "tables": [
+    {
+      "name": "Items",
+      "key": "ID",
+      "fields": [
+        {"name": "ID", "type": "int64", "min": 1},
+        {"name": "Name", "type": "string", "required": true},
+        {"name": "MaxStack", "type": "int64", "min": 1}
+      ]
+    },
+    {
+      "name": "Offers",
+      "key": "ID",
+      "fields": [
+        {"name": "ID", "type": "int64", "min": 1},
+        {"name": "ItemID", "type": "int64", "ref": "Items"},
+        {"name": "Price", "type": "int64", "min": 0},
+        {"name": "Enabled", "type": "bool"}
+      ]
+    },
+    {
+      "name": "BattleRules",
+      "key": "ID",
+      "fields": [
+        {"name": "ID", "type": "int64", "min": 1},
+        {"name": "FuseMs", "type": "int64", "min": 1},
+        {"name": "MaxBombs", "type": "int64", "min": 1},
+        {"name": "Damage", "type": "int64", "min": 1},
+        {"name": "InitialHP", "type": "int64", "min": 1},
+        {"name": "BlastRange", "type": "int64", "min": 1, "max": 32}
+      ]
+    }
+  ]
+}

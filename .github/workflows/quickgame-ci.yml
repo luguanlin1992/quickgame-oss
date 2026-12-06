@@ -1,0 +1,106 @@
+name: QuickGame CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quickgame-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: Go 测试与独立接入
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: QuickGameCore/go.mod
+          cache-dependency-path: |
+            QuickGameCore/go.sum
+            QuickGameBusiness/go.sum
+            QuickGameBusiness/examples/minimal/go.sum
+            client/go.sum
+      - run: make test-demo smoke-demo test-core-module
+
+  generated:
+    name: 生成一致性
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: QuickGameCore/go.mod
+          cache-dependency-path: |
+            QuickGameCore/go.sum
+            QuickGameBusiness/go.sum
+            QuickGameBusiness/examples/minimal/go.sum
+      - name: 安装固定版本 protoc
+        run: |
+          archive="$RUNNER_TEMP/protoc-35.0.zip"
+          curl --fail --silent --show-error --location --retry 3 \
+            -o "$archive" https://github.com/protocolbuffers/protobuf/releases/download/v35.0/protoc-35.0-linux-x86_64.zip
+          printf '%s  %s\n' a45cda0989c17dd950db55f6fbe1e5814c50fda08e87aa422980ac1f89dddbbc "$archive" | sha256sum --check
+          unzip -q "$archive" -d "$RUNNER_TEMP/quickgame-protoc"
+          printf '%s\n' "$RUNNER_TEMP/quickgame-protoc/bin" >> "$GITHUB_PATH"
+      - run: make tools storage-tools check-generated
+      - name: 编译并运行独立模块的协议生成结果
+        run: |
+          export PATH="$PWD/bin:$PATH"
+          GOWORK=off go -C QuickGameCore test -count=1 -run '^TestProtocolGenerateInExternalModule$' -v ./internal/architecture
+
+  integration:
+    name: PostgreSQL、etcd 和 Redis 集成测试
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GAME_TEST_DATABASE_URL: postgres://quickgame:quickgame-local@127.0.0.1:15432/quickgame_test?sslmode=disable
+      GAME_TEST_ETCD_ENDPOINTS: http://127.0.0.1:12379
+      GAME_TEST_REDIS_URL: redis://127.0.0.1:16379/0
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: QuickGameCore/go.mod
+          cache-dependency-path: |
+            QuickGameCore/go.sum
+            QuickGameBusiness/go.sum
+      - run: docker compose -f deploy/local/compose.yaml up --wait --wait-timeout 90
+      - run: make test-db test-scene test-commands
+      - if: always()
+        run: docker compose -f deploy/local/compose.yaml down --volumes
+
+  demo:
+    name: Cocos Demo 服务端与浏览器逻辑
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: demo/server/go.mod
+          cache-dependency-path: |
+            QuickGameCore/go.sum
+            demo/server/go.sum
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: demo/client/package-lock.json
+      - run: npm ci --prefix demo/client
+      - run: make -C demo test

@@ -1,0 +1,243 @@
+{
+  "1": {
+    "category": "basic",
+    "code": "shot",
+    "description": "自动射击",
+    "id": 1,
+    "maxRank": 1,
+    "name": "主炮",
+    "params": {
+      "attackBps": 10000,
+      "projectileSpeed": 580,
+      "lifetimeMs": 1300
+    }
+  },
+  "10": {
+    "category": "passive",
+    "code": "rate",
+    "description": "缩短射击间隔",
+    "id": 10,
+    "maxRank": 4,
+    "name": "快速装填",
+    "params": {
+      "fireReductionBps": 1600
+    }
+  },
+  "11": {
+    "attributes": {
+      "3": 16
+    },
+    "category": "passive",
+    "code": "speed",
+    "description": "提高移动速度",
+    "id": 11,
+    "maxRank": 4,
+    "name": "战术靴",
+    "params": {}
+  },
+  "12": {
+    "attributes": {
+      "1": 20
+    },
+    "category": "passive",
+    "code": "vitality",
+    "description": "提高生命上限并恢复生命",
+    "id": 12,
+    "maxRank": 4,
+    "name": "急救强化",
+    "params": {
+      "heal": 40
+    }
+  },
+  "13": {
+    "attributes": {
+      "5": 32
+    },
+    "category": "passive",
+    "code": "magnet",
+    "description": "扩大经验拾取范围",
+    "id": 13,
+    "maxRank": 4,
+    "name": "磁吸装置",
+    "params": {}
+  },
+  "14": {
+    "category": "weapon",
+    "code": "rail",
+    "description": "贯穿直线敌人，升阶扩大光束宽度",
+    "id": 14,
+    "maxRank": 4,
+    "name": "轨道光束",
+    "params": {
+      "damage": 22,
+      "damagePerRank": 7,
+      "attackBps": 2200,
+      "cooldownMs": 2450,
+      "range": 290,
+      "radius": 11,
+      "radiusPerRank": 5
+    }
+  },
+  "15": {
+    "category": "weapon",
+    "code": "fire",
+    "description": "在敌人脚下点燃地面，持续灼烧；升阶扩大火区",
+    "id": 15,
+    "maxRank": 4,
+    "name": "烈焰地带",
+    "params": {
+      "damage": 2,
+      "damagePerRank": 2,
+      "cooldownMs": 3200,
+      "range": 205,
+      "radius": 37,
+      "radiusPerRank": 5,
+      "durationMs": 2000,
+      "tickMs": 400,
+      "attackBps": 500
+    }
+  },
+  "16": {
+    "category": "weapon",
+    "code": "returnBlade",
+    "description": "贯穿敌群后返回角色，来回各可命中一次",
+    "id": 16,
+    "maxRank": 4,
+    "name": "回旋飞刃",
+    "params": {
+      "damage": 6,
+      "damagePerRank": 5,
+      "cooldownMs": 2150,
+      "range": 185,
+      "radius": 9,
+      "radiusPerRank": 3,
+      "projectileSpeed": 365,
+      "attackBps": 1200
+    }
+  },
+  "2": {
+    "category": "weapon",
+    "code": "chain",
+    "description": "连锁伤害，升级增加跳跃次数",
+    "id": 2,
+    "maxRank": 4,
+    "name": "跃迁闪电",
+    "params": {
+      "damage": 16,
+      "damagePerRank": 5,
+      "falloff": 3,
+      "minDamage": 8,
+      "cooldownMs": 1750,
+      "range": 160,
+      "jumpRange": 86,
+      "extraCount": 1,
+      "attackBps": 1500
+    }
+  },
+  "3": {
+    "category": "weapon",
+    "code": "frost",
+    "description": "冰爆伤害并减速附近敌群",
+    "id": 3,
+    "maxRank": 4,
+    "name": "冰爆",
+    "params": {
+      "damage": 7,
+      "damagePerRank": 6,
+      "cooldownMs": 2700,
+      "range": 150,
+      "radius": 43,
+      "radiusPerRank": 8,
+      "durationMs": 1200,
+      "durationPerRankMs": 350,
+      "attackBps": 1200
+    }
+  },
+  "4": {
+    "category": "weapon",
+    "code": "orbit",
+    "description": "旋刃持续切割，升级增加旋刃数",
+    "id": 4,
+    "maxRank": 4,
+    "name": "环身旋刃",
+    "params": {
+      "damage": 6,
+      "damagePerRank": 3,
+      "cooldownMs": 340,
+      "radius": 47,
+      "hitRadius": 11,
+      "extraCount": 1,
+      "rotationMilli": 4500,
+      "attackBps": 600
+    }
+  },
+  "5": {
+    "category": "weapon",
+    "code": "aura",
+    "description": "周期性震击身边敌人",
+    "id": 5,
+    "maxRank": 4,
+    "name": "电磁脉冲",
+    "params": {
+      "damagePerRank": 10,
+      "cooldownMs": 800,
+      "radius": 70,
+      "radiusPerRank": 8,
+      "attackBps": 800
+    }
+  },
+  "6": {
+    "category": "weapon",
+    "code": "meteor",
+    "description": "标记敌群，延迟落地爆炸",
+    "id": 6,
+    "maxRank": 4,
+    "name": "陨火打击",
+    "params": {
+      "damage": 22,
+      "damagePerRank": 9,
+      "cooldownMs": 3200,
+      "radius": 49,
+      "radiusPerRank": 6,
+      "delayMs": 520,
+      "attackBps": 1600
+    }
+  },
+  "7": {
+    "category": "weapon",
+    "code": "split",
+    "description": "主炮两侧发射额外弹丸",
+    "id": 7,
+    "maxRank": 4,
+    "name": "扇形副炮",
+    "params": {
+      "attackBps": 3000,
+      "attackPerRankBps": 900,
+      "angleMilli": 250
+    }
+  },
+  "8": {
+    "category": "defense",
+    "code": "shield",
+    "description": "抵挡一次伤害，升级缩短充能",
+    "id": 8,
+    "maxRank": 4,
+    "name": "相位护盾",
+    "params": {
+      "cooldownMs": 13000,
+      "cooldownReductionMs": 2000
+    }
+  },
+  "9": {
+    "attributes": {
+      "2": 7
+    },
+    "category": "passive",
+    "code": "power",
+    "description": "提高攻击力",
+    "id": 9,
+    "maxRank": 4,
+    "name": "重型弹药",
+    "params": {}
+  }
+}

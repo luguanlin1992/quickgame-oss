@@ -1,0 +1,121 @@
+{
+  "1001": {
+    "active": true,
+    "category": "消耗品",
+    "description": "小瓶装的药水。",
+    "icon": "potion_small",
+    "id": 1001,
+    "maxStack": 99,
+    "name": "小型药水",
+    "sortOrder": 10,
+    "tags": [
+      "consumable",
+      "heal"
+    ]
+  },
+  "1002": {
+    "active": true,
+    "category": "货币",
+    "description": "营地通用货币。",
+    "icon": "coin",
+    "id": 1002,
+    "maxStack": 9999,
+    "name": "金币",
+    "sortOrder": 20,
+    "tags": [
+      "currency"
+    ]
+  },
+  "1003": {
+    "active": true,
+    "category": "扩容道具",
+    "description": "用于扩容背包。",
+    "id": 1003,
+    "maxStack": 99,
+    "name": "背包扩容券",
+    "sortOrder": 30,
+    "tags": [
+      "backpack"
+    ]
+  },
+  "1004": {
+    "active": true,
+    "category": "装备",
+    "description": "便于上手的木制武器。",
+    "id": 1004,
+    "maxStack": 1,
+    "name": "木剑",
+    "sortOrder": 40,
+    "tags": [
+      "equipment",
+      "weapon"
+    ]
+  },
+  "1005": {
+    "active": true,
+    "category": "装备",
+    "description": "可挡住来袭攻击的木制盾牌。",
+    "id": 1005,
+    "maxStack": 1,
+    "name": "木盾",
+    "sortOrder": 50,
+    "tags": [
+      "equipment",
+      "shield"
+    ]
+  },
+  "1006": {
+    "active": true,
+    "category": "装备",
+    "description": "用皮革制成的轻便护甲。",
+    "id": 1006,
+    "maxStack": 1,
+    "name": "皮甲",
+    "sortOrder": 60,
+    "tags": [
+      "equipment",
+      "armor"
+    ]
+  },
+  "1007": {
+    "active": true,
+    "category": "装备",
+    "description": "扇形弹道近身清怪，每档品质增加一枚弹丸。",
+    "icon": "scatter_gun",
+    "id": 1007,
+    "maxStack": 1,
+    "name": "霰火铳",
+    "sortOrder": 70,
+    "tags": [
+      "equipment",
+      "weapon"
+    ]
+  },
+  "1008": {
+    "active": true,
+    "category": "装备",
+    "description": "弹体沿直线穿透，每档品质多穿过一个目标。",
+    "icon": "piercing_gun",
+    "id": 1008,
+    "maxStack": 1,
+    "name": "贯星枪",
+    "sortOrder": 80,
+    "tags": [
+      "equipment",
+      "weapon"
+    ]
+  },
+  "1009": {
+    "active": true,
+    "category": "材料",
+    "description": "在营地与金币一起用于强化装备。",
+    "icon": "forge_part",
+    "id": 1009,
+    "maxStack": 99,
+    "name": "强化零件",
+    "sortOrder": 90,
+    "tags": [
+      "material"
+    ]
+  }
+}

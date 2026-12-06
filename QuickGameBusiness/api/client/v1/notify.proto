@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package game.client.v1;
+option go_package = "example.local/demo/gen/client/v1;gamev1";
+
+// 1005001_N_发送在线通知
+// @stateless
+message NotifySendRequest { uint32 realm_id = 1; int64 player_id = 2; string text = 3; }
+// 1005001_N_发送在线通知结果
+message NotifySendResponse { bool queued = 1; }

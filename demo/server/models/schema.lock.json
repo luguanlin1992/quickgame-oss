@@ -1,0 +1,132 @@
+{
+  "models": [
+    {
+      "name": "Backpack",
+      "schema": {
+        "table": "player_backpacks",
+        "fields": [
+          {
+            "go_name": "Capacity",
+            "column": "capacity",
+            "go_type": "int32",
+            "type": "bigint"
+          },
+          {
+            "go_name": "ExpansionLevel",
+            "column": "expansion_level",
+            "go_type": "int32",
+            "type": "bigint"
+          },
+          {
+            "go_name": "Slots",
+            "column": "slots",
+            "type": "jsonb"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CampaignProgress",
+      "schema": {
+        "table": "player_campaign_progress",
+        "fields": [
+          {
+            "go_name": "ActiveRun",
+            "column": "active_run",
+            "type": "jsonb"
+          },
+          {
+            "go_name": "HighestCleared",
+            "column": "highest_cleared",
+            "go_type": "int32",
+            "type": "bigint"
+          },
+          {
+            "go_name": "WorkshopClaimed",
+            "column": "workshop_claimed",
+            "type": "jsonb"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Equipment",
+      "schema": {
+        "table": "player_equipment",
+        "fields": [
+          {
+            "go_name": "Growth",
+            "column": "growth",
+            "type": "jsonb"
+          },
+          {
+            "go_name": "Slots",
+            "column": "slots",
+            "type": "jsonb"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Role",
+      "schema": {
+        "table": "player_profiles",
+        "fields": [
+          {
+            "go_name": "Level",
+            "column": "level",
+            "go_type": "int32",
+            "type": "bigint"
+          },
+          {
+            "go_name": "Nickname",
+            "column": "nickname",
+            "go_type": "string",
+            "type": "text"
+          },
+          {
+            "go_name": "RoleName",
+            "column": "role_name",
+            "go_type": "string",
+            "type": "text"
+          },
+          {
+            "go_name": "Talents",
+            "column": "talents",
+            "type": "jsonb"
+          }
+        ]
+      }
+    }
+  ],
+  "migrations": [
+    {
+      "name": "001_entities.sql",
+      "sha256": "cff3769c7de4714c5c80f137bcf8adc83c6e26c83375b6c8c4bf17515b4bcfbf"
+    },
+    {
+      "name": "003_entities.sql",
+      "sha256": "73b917f4e9d693d9c68df4b4a8753c07a152f3ec0e012407b3e35cd9621b3482"
+    },
+    {
+      "name": "004_entities.sql",
+      "sha256": "a8869b36cb0627f8bcd72213b90e5bc835ca00185ba3bf99e0868eeeeab8254f"
+    },
+    {
+      "name": "005_entities.sql",
+      "sha256": "51849d846f7ed8d19223e19b85c4f6e4247e80870d691a803d631e84f7532404"
+    },
+    {
+      "name": "006_entities.sql",
+      "sha256": "d57a0484d24532de51f75ec54ce58fe6c23561ce4334e38542338114bda5e6c0"
+    },
+    {
+      "name": "007_entities.sql",
+      "sha256": "e6d1d674acb3690b4f554948661415433e324be9dd6aae05bf5598c1f4d311a6"
+    },
+    {
+      "name": "008_entities.sql",
+      "sha256": "dc2e738d579b992ec7be08628931950a886c67aa75f4414ac17ebc529b02dc06"
+    }
+  ]
+}

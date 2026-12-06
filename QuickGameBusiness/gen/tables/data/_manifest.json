@@ -1,0 +1,10 @@
+{
+  "format": 2,
+  "schema": "0163ac1a50d8d9a294889606da7db13bcb6e278132a3b3d03af66f4bfb6c4431",
+  "version": "ef4a56810d3ead046f5f999e176dd188bd85374b79f9412e859e862b9d0f173f",
+  "tables": [
+    "BattleRules",
+    "Items",
+    "Offers"
+  ]
+}

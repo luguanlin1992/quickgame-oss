@@ -1,0 +1,19 @@
+{
+  "project_root": "..",
+  "proto_root": "proto",
+  "server_dir": "server",
+  "module": "pj0.local/server",
+  "business_dir": "internal/game",
+  "routes_dir": "internal/game",
+  "routes_package": "game",
+  "state_import": "pj0.local/server/internal/game/state",
+  "state_type": "Player",
+  "manifest": "proto/.protocolgen-manifest.json",
+  "client_dir": "client/assets/scripts/generated",
+  "protoc": "protoc",
+  "protoc_version": "libprotoc 36.2",
+  "protoc_gen_go_version": "protoc-gen-go v1.36.6",
+  "protoc_gen_go": "protoc-gen-go",
+  "protoc_gen_es": "../client/node_modules/.bin/protoc-gen-es",
+  "exclude": ["envelope.proto"]
+}

@@ -1,0 +1,115 @@
+{
+  "1001": {
+    "icon": "trial_gate",
+    "id": 1001,
+    "level": {
+      "1": {
+        "bonuses": {
+          "daily": {
+            "item": "gem",
+            "count": 3
+          }
+        },
+        "drops": [
+          {
+            "item": "gold",
+            "count": "9007199254740993"
+          }
+        ],
+        "level": 1,
+        "tier": {
+          "3000000000": {
+            "active": "true",
+            "cap": 25,
+            "flags": {
+              "3000000000": true
+            },
+            "note": "第二行补齐首行的空备注",
+            "price": "50",
+            "tier": 3000000000
+          },
+          "3000000001": {
+            "active": false,
+            "cap": 31,
+            "flags": {
+              "3000000001": false
+            },
+            "price": 80,
+            "tier": 3000000001
+          }
+        },
+        "window": {
+          "start": 3000000000,
+          "enabled": [
+            true,
+            false
+          ],
+          "labels": {
+            "1": "开启"
+          }
+        }
+      },
+      "2": {
+        "bonuses": {},
+        "drops": [],
+        "level": 2,
+        "tier": {
+          "3000000000": {
+            "active": true,
+            "cap": 35,
+            "flags": {},
+            "note": "第二个等级",
+            "price": 120,
+            "tier": 3000000000
+          }
+        }
+      }
+    },
+    "literalCode": "00100",
+    "name": "试炼活动",
+    "shortCode": 100,
+    "tags": [
+      "trial",
+      "daily"
+    ]
+  },
+  "1002": {
+    "icon": "expedition_gate",
+    "id": 1002,
+    "level": {
+      "1": {
+        "bonuses": {},
+        "drops": [
+          {
+            "item": "gem",
+            "count": 12
+          }
+        ],
+        "level": 1,
+        "tier": {
+          "3000000002": {
+            "active": true,
+            "cap": 40,
+            "flags": {},
+            "price": 200,
+            "tier": 3000000002
+          }
+        },
+        "window": {
+          "start": 3000000100,
+          "enabled": [
+            true
+          ],
+          "labels": {
+            "1": "开放"
+          }
+        }
+      }
+    },
+    "name": "远征活动",
+    "shortCode": "expedition",
+    "tags": [
+      "weekly"
+    ]
+  }
+}

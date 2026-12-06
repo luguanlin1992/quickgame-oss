@@ -1,0 +1,24 @@
+{
+  "models": [
+    {
+      "name": "Profile",
+      "schema": {
+        "table": "player_profiles",
+        "fields": [
+          {
+            "go_name": "Nickname",
+            "column": "nickname",
+            "go_type": "string",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  ],
+  "migrations": [
+    {
+      "name": "001_entities.sql",
+      "sha256": "0739559bd74818da9f8fe9549d0fdc9a860b5d36e48daefc159d792b4a3bec49"
+    }
+  ]
+}

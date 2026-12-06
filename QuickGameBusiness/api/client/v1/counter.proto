@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package game.client.v1;
+option go_package = "example.local/demo/gen/client/v1;gamev1";
+
+// 1001001_N_增加内存计数
+message CounterAddRequest { sint64 delta = 1; }
+// 1001001_N_增加内存计数结果
+message CounterAddResponse { sint64 value = 1; }
+
+// 1001002_N_查询内存计数
+message CounterGetRequest {}
+// 1001002_N_查询内存计数结果
+message CounterGetResponse { sint64 value = 1; }
+
+// 1001003_N_重置内存计数
+message CounterResetRequest {}
+// 1001003_N_重置内存计数结果
+message CounterResetResponse { sint64 value = 1; }

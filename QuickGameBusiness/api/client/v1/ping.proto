@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package game.client.v1;
+option go_package = "example.local/demo/gen/client/v1;gamev1";
+
+// 1006001_N_心跳
+// @stateless
+message PingRequest {}
+// 1006001_N_心跳结果
+message PingResponse { int64 server_unix_milli = 1; }
+
+// 1006002_N_test
+message TestRequest {}
+// 1006002_N_test
+message TestResponse {}

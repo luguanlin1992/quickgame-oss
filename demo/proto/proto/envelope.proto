@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package pj0.v1;
+option go_package = "pj0.local/server/gen/game/v1;gamev1";
+
+// Kind 区分请求、响应和主动推送。数值与 game 框架一致。
+enum Kind {
+  KIND_UNSPECIFIED = 0;
+  KIND_REQUEST = 1;
+  KIND_RESPONSE = 2;
+  KIND_PUSH = 3;
+}
+
+// Envelope 保持与 game 框架版本 1 的信封编码兼容。
+message Envelope {
+  uint32 protocol_version = 1;
+  uint32 command = 2;
+  // 每条连接内递增，服务端将其原样写回响应。
+  uint64 request_id = 3;
+  Kind kind = 4;
+  uint32 code = 5;
+  bytes body = 6;
+  string message = 7;
+}

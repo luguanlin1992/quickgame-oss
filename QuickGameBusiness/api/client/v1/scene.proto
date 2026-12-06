@@ -1,0 +1,214 @@
+syntax = "proto3";
+
+package game.client.v1;
+option go_package = "example.local/demo/gen/client/v1;gamev1";
+
+// ScenePlayer 表示一份权威场景快照中的玩家位置。
+message ScenePlayer {
+  int64 player_id = 1;
+  uint64 generation = 2;
+  float x = 3;
+  float y = 4;
+  // hp 是服务端权威血量；参战者血量归零表示本局淘汰。
+  uint32 hp = 5;
+  // participating 表示玩家是否参加当前局；观战者为 false。
+  bool participating = 6;
+}
+
+// BattleRules 是一局开始时固定并随快照发布的权威策划规则。
+message BattleRules {
+  string config_version = 1;
+  uint32 fuse_ms = 2;
+  uint32 max_bombs = 3;
+  uint32 damage = 4;
+  uint32 initial_hp = 5;
+  // blast_range 是炸弹向四个方向传播的最大格数，服务端负责限定合法范围。
+  uint32 blast_range = 6;
+}
+
+// BattlePhase 描述区服当前战局的对外阶段。
+enum BattlePhase {
+  // 未设置阶段，仅用于协议默认值。
+  BATTLE_PHASE_UNSPECIFIED = 0;
+  // 等待足够玩家开局。
+  BATTLE_PHASE_WAITING = 1;
+  // 战局正在进行。
+  BATTLE_PHASE_ACTIVE = 2;
+  // 已形成结果，等待 demo 确认持久化。
+  BATTLE_PHASE_SETTLING = 3;
+  // 结果已确认并处于展示期。
+  BATTLE_PHASE_FINISHED = 4;
+}
+
+// SceneBomb 表示快照中的待爆炸炸弹及其地图坐标。
+message SceneBomb {
+  string bomb_id = 1;
+  int64 owner_id = 2;
+  float x = 3;
+  float y = 4;
+  int64 explode_at_unix_ms = 5;
+}
+
+// SceneExplosion 表示只用于短暂显示的已触发爆炸。
+message SceneExplosion {
+  string bomb_id = 1;
+  float x = 2;
+  float y = 3;
+  int64 expires_at_unix_ms = 4;
+}
+
+// SceneBattleResult 表示场景服务已确认并可向客户端发布的战果。
+message SceneBattleResult {
+  string battle_id = 1;
+  int64 winner_id = 2;
+  bool draw = 3;
+}
+
+// SceneMapChunk 是 16×16 网格区块；边缘区块以 width/height 标出有效范围，tiles 按行展开。
+message SceneMapChunk {
+  uint32 x = 1; // 区块坐标，非格子坐标。
+  uint32 y = 2; // 区块坐标，非格子坐标。
+  uint32 width = 3; // 有效列数，范围为 1–16。
+  uint32 height = 4; // 有效行数，范围为 1–16。
+  uint64 revision = 5;
+  bytes tiles = 6; // 必须恰为 width*height 字节，按 y 行优先、x 列递增展开。
+}
+// SceneChunkRef 标识从当前客户端局部视图移除的区块。
+message SceneChunkRef { uint32 x = 1; uint32 y = 2; } // x/y 是地图区块坐标。
+// SceneTileChange 的 x/y 是地图全局格子坐标，不是区块内局部坐标；值是该格子的绝对新值。
+message SceneTileChange { uint32 x = 1; uint32 y = 2; uint32 tile = 3; uint64 revision = 4; }
+// ScenePlayerChange 只携带发生变化的字段；optional 保留 0 血量和 false 参战状态的 presence。
+message ScenePlayerChange { int64 player_id = 1; optional float x = 2; optional float y = 3; optional uint32 hp = 4; optional bool participating = 5; }
+// SceneBattleState 出现时表示其房间级战斗信息整体替换客户端旧值。
+message SceneBattleState { BattlePhase phase = 1; BattleRules rules = 2; SceneBattleResult result = 3; string battle_id = 4; }
+// SceneBlastChunk 保存逐格绝对过期毫秒的小端 uint64；0 表示当前无爆炸。
+message SceneBlastChunk {
+  uint32 x = 1; // 区块坐标，非格子坐标。
+  uint32 y = 2; // 区块坐标，非格子坐标。
+  uint32 width = 3; // 有效列数，范围为 1–16。
+  uint32 height = 4; // 有效行数，范围为 1–16。
+  bytes expires_at_unix_ms_le = 5; // 必须恰为 width*height*8 字节，按 y 行优先，每项为小端 uint64。
+}
+// ScenePatch 表示成员局部视图相对 base_seq 的绝对值增量。
+message ScenePatch {
+  string instance_id = 1;
+  uint64 base_seq = 2;
+  uint64 stream_seq = 3;
+  repeated SceneMapChunk chunks_entered = 4;
+  repeated SceneChunkRef chunks_left = 5;
+  repeated SceneTileChange tile_changes = 6;
+  repeated ScenePlayer players_entered = 7;
+  repeated ScenePlayerChange players_changed = 8;
+  repeated int64 players_left = 9;
+  repeated SceneBomb bombs_entered = 10;
+  repeated string bombs_left = 11;
+  repeated SceneBlastChunk blast_chunks_changed = 12;
+  SceneBattleState battle = 13;
+}
+
+// SceneSnapshot 是客户端与内部场景服务共用的完整快照结构。
+message SceneSnapshot {
+  string instance_id = 1;
+  uint32 realm_id = 2;
+  uint32 scene_id = 3;
+  uint64 version = 4;
+  uint32 map_width = 5;
+  uint32 map_height = 6;
+  float move_speed = 7;
+  repeated ScenePlayer players = 8;
+  BattleRules rules = 9;
+  repeated SceneBomb bombs = 10;
+  repeated SceneExplosion explosions = 11;
+  BattlePhase phase = 12;
+  SceneBattleResult result = 13;
+  string battle_id = 14;
+  repeated SceneMapChunk map_chunks = 15;
+  uint64 stream_seq = 16;
+  repeated SceneBlastChunk blast_chunks = 17;
+}
+
+// SceneSnapshotPush 仅发给当前场景成员，membership 用于屏蔽迟到的旧成员推送。
+message SceneSnapshotPush {
+  string membership = 1;
+  SceneSnapshot snapshot = 2;
+}
+// ScenePatchPush 仅推送给指定 membership，迟到的旧成员补丁由客户端丢弃。
+message ScenePatchPush { string membership = 1; ScenePatch patch = 2; }
+
+// 1009001_N_进入共享场景；同一会话的重试必须复用 enter_sequence。
+// @stateless
+message SceneEnterRequest {
+  uint64 enter_sequence = 1;
+  // room_id 只接受目录中的稳定 ID；服务端自行解析内部地址。
+  string room_id = 2;
+}
+// 1009001_N_进入结果，含本次成员凭据及初始快照
+message SceneEnterResponse {
+  string membership = 1;
+  SceneSnapshot snapshot = 2;
+}
+
+// 1009002_N_提交场景移动输入；方向由服务端归一化并以 input_sequence 丢弃乱序输入。
+// @stateless
+message SceneMoveRequest {
+  string membership = 1;
+  uint64 input_sequence = 2;
+  sint32 direction_x = 3;
+  sint32 direction_y = 4;
+}
+// 1009002_N_移动输入已接收
+message SceneMoveResponse { bool accepted = 1; }
+
+// 1009003_N_续租当前场景成员。
+// @stateless
+message SceneHeartbeatRequest { string membership = 1; uint64 last_applied_seq = 2; }
+// 1009003_N_场景成员心跳结果
+message SceneHeartbeatResponse { bool accepted = 1; uint64 latest_seq = 2; }
+
+// 1009004_N_离开当前场景成员。
+// @stateless
+message SceneLeaveRequest { string membership = 1; }
+// 1009004_N_场景离开结果
+message SceneLeaveResponse { bool left = 1; }
+
+// 1009005_N_读取当前场景快照，不创建成员或延长成员有效期。
+// @stateless
+message SceneSnapshotRequest { string membership = 1; }
+// 1009005_N_当前场景完整快照
+message SceneSnapshotResponse { SceneSnapshot snapshot = 1; }
+
+// 1009006_N_提交放弹请求，携带当前成员凭据和输入序号
+// @stateless
+message ScenePlaceBombRequest {
+  string membership = 1;
+  uint64 input_sequence = 2;
+}
+// 1009006_N_放弹请求是否被场景接受
+message ScenePlaceBombResponse { bool accepted = 1; }
+
+// SceneLeaderboardRequest 查询当前可信登录区服的胜场榜，不允许客户端指定区服。
+// 1009007_N_查询同区服前十名胜场排行
+// @stateless
+message SceneLeaderboardRequest {}
+// 1009007_N_同区服前十名胜场排行结果
+// SceneLeaderboardResponse 返回胜场降序、玩家 ID 升序的前十名；空榜 entries 为空。
+message SceneLeaderboardResponse {
+  // Entry 是排行榜中的单个玩家胜场记录。
+  message Entry { int64 player_id = 1; int64 wins = 2; }
+  repeated Entry entries = 1;
+}
+
+// 1009008_N_查询当前认证区服可用房间；请求不接收区服或内部地址。
+// @stateless
+message SceneRoomsRequest {}
+// SceneRoom 仅包含可向客户端公开的展示字段。
+message SceneRoom {
+  // room_id 是服务端目录中的稳定选择标识，不包含内部网络信息。
+  string room_id = 1;
+  // name 是用于房间列表展示的名称。
+  string name = 2;
+  // member_count 是当前健康场景实例报告的在线成员数。
+  uint32 member_count = 3;
+}
+// 1009008_N_当前区服健康房间列表；空列表表示当前没有可用房间。
+message SceneRoomsResponse { repeated SceneRoom rooms = 1; }

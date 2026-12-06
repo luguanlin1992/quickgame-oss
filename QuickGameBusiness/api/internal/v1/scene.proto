@@ -1,0 +1,121 @@
+syntax = "proto3";
+
+package game.scene.v1;
+option go_package = "example.local/demo/gen/scene/v1;scenev1";
+
+import "api/client/v1/scene.proto";
+
+// Identity 是 demo 在完成客户端认证和玩家归属校验后提供的可信身份。
+message Identity {
+  uint32 realm_id = 1;
+  int64 player_id = 2;
+  string node_id = 3;
+  int64 epoch = 4;
+  uint64 generation = 5;
+}
+
+// Status 明确表示 RPC 业务结果；默认值永远不是成功。
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_OK = 1;
+  STATUS_INVALID = 2;
+  STATUS_STALE_MEMBERSHIP = 3;
+  STATUS_CAPACITY = 4;
+  STATUS_UNAVAILABLE = 5;
+}
+
+message EnterRequest {
+  Identity identity = 1;
+  uint64 enter_sequence = 2;
+}
+message EnterResponse {
+  Status status = 1;
+  string membership = 2;
+  game.client.v1.SceneSnapshot snapshot = 3;
+}
+message MoveRequest {
+  Identity identity = 1;
+  string membership = 2;
+  uint64 input_sequence = 3;
+  sint32 direction_x = 4;
+  sint32 direction_y = 5;
+}
+message MoveResponse { Status status = 1; }
+// PlaceBombRequest 携带经 demo 认证的成员身份与客户端输入序号。
+message PlaceBombRequest {
+  Identity identity = 1;
+  string membership = 2;
+  uint64 input_sequence = 3;
+}
+// PlaceBombResponse 明确表示放弹请求的业务结果。
+message PlaceBombResponse { Status status = 1; }
+message HeartbeatRequest { Identity identity = 1; string membership = 2; uint64 last_applied_seq = 3; }
+message HeartbeatResponse { Status status = 1; uint64 latest_seq = 2; }
+message LeaveRequest { Identity identity = 1; string membership = 2; }
+message LeaveResponse { Status status = 1; }
+message SnapshotRequest { uint32 realm_id = 1; }
+message SnapshotResponse {
+  Status status = 1;
+  game.client.v1.SceneSnapshot snapshot = 2;
+}
+// ViewSnapshotRequest 用当前可信身份和成员凭据读取完整局部视图。
+message ViewSnapshotRequest { Identity identity = 1; string membership = 2; }
+// ViewSnapshotResponse 成功时回显身份与成员凭据，供调用方屏蔽迟到响应。
+message ViewSnapshotResponse { Status status = 1; Identity identity = 2; string membership = 3; game.client.v1.SceneSnapshot snapshot = 4; }
+// ViewRef 标识 demo 当前订阅的一个场景成员。
+message ViewRef { Identity identity = 1; string membership = 2; }
+// PollViewsRequest 批量轮询成员的待发送局部补丁。
+message PollViewsRequest { repeated ViewRef views = 1; }
+// ViewUpdate 将补丁绑定到身份和成员凭据，避免批处理结果串到其他会话。
+message ViewUpdate { Identity identity = 1; string membership = 2; game.client.v1.ScenePatch patch = 3; }
+// PollViewsResponse 仅包含发生变化的成员；空结果表示当前无需推送。
+message PollViewsResponse { Status status = 1; repeated ViewUpdate updates = 2; }
+message HealthRequest {}
+message HealthResponse {
+  Status status = 1;
+  uint32 scene_count = 2;
+  uint32 member_count = 3;
+}
+
+// PendingResultsRequest 限制单批返回的待确认战果数量。
+message PendingResultsRequest { uint32 limit = 1; }
+// PendingParticipantResult 保留每位参战者最终状态，便于 demo 持久化结果。
+message PendingParticipantResult {
+  int64 player_id = 1;
+  uint32 final_hp = 2;
+  bool left = 3;
+}
+// PendingResult 使用 (realm_id, battle_id) 标识可幂等提交的一局结果。
+message PendingResult {
+  uint32 realm_id = 1;
+  string battle_id = 2;
+  string config_version = 3;
+  int64 started_at_unix_ms = 4;
+  int64 ended_at_unix_ms = 5;
+  int64 winner_id = 6;
+  repeated PendingParticipantResult participants = 7;
+}
+// PendingResultsResponse 返回有界批次的待确认战果。
+message PendingResultsResponse {
+  Status status = 1;
+  repeated PendingResult results = 2;
+}
+// AckResultRequest 仅确认指定区服中的指定战局。
+message AckResultRequest { uint32 realm_id = 1; string battle_id = 2; }
+// AckResultResponse 明确表示战果确认是否成功。
+message AckResultResponse { Status status = 1; }
+
+// SceneService 只接受 loopback 上经认证的 demo 请求；场景状态仅驻留内存。
+service SceneService {
+  rpc Enter(EnterRequest) returns (EnterResponse);
+  rpc Move(MoveRequest) returns (MoveResponse);
+  rpc PlaceBomb(PlaceBombRequest) returns (PlaceBombResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  rpc Leave(LeaveRequest) returns (LeaveResponse);
+  rpc Snapshot(SnapshotRequest) returns (SnapshotResponse);
+  rpc ViewSnapshot(ViewSnapshotRequest) returns (ViewSnapshotResponse);
+  rpc PollViews(PollViewsRequest) returns (PollViewsResponse);
+  rpc Health(HealthRequest) returns (HealthResponse);
+  rpc PendingResults(PendingResultsRequest) returns (PendingResultsResponse);
+  rpc AckResult(AckResultRequest) returns (AckResultResponse);
+}

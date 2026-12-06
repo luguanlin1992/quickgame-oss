@@ -1,0 +1,22 @@
+{
+  "1": {
+    "attributes": {
+      "1": 3,
+      "2": 1
+    },
+    "coopSkillChoiceInterval": 2,
+    "id": 1,
+    "initialXp": 4,
+    "modifiers": {
+      "bombDamage": 92,
+      "bombRadius": 112,
+      "eliteHealthBps": 30000,
+      "challengeHealthBps": 11500,
+      "challengeBossHealthBps": 13000,
+      "challengeDamageBps": 11500,
+      "challengeBossRecoveryBps": 8500,
+      "challengeWaveExtra": 1
+    },
+    "xpPerLevel": 2
+  }
+}

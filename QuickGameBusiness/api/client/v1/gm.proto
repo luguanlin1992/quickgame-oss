@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package game.client.v1;
+option go_package = "example.local/demo/gen/client/v1;gamev1";
+
+// 1007001_W_GM执行通用调试命令
+message GMExecuteRequest {
+  // 由当前登录玩家发起的同一次 GM 操作重试必须复用该 ID。
+  string operation_id = 3;
+  // GM 动作名称，例如 addCoin、addItem。
+  string action = 1;
+  // 动作参数原文，由具体 GM 动作按空格切分并校验。
+  string params = 2;
+}
+// 1007001_W_GM执行通用调试命令结果
+message GMExecuteResponse {
+  string operation_id = 1;
+  string action = 2;
+  int64 balance = 3;
+  int64 item_id = 4;
+  int64 item_count = 5;
+}

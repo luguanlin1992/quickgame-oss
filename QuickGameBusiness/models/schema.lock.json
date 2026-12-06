@@ -1,0 +1,54 @@
+{
+  "models": [
+    {
+      "name": "Profile",
+      "schema": {
+        "table": "player_profiles",
+        "fields": [
+          {
+            "go_name": "Level",
+            "column": "level",
+            "go_type": "int64",
+            "type": "bigint"
+          },
+          {
+            "go_name": "Nickname",
+            "column": "nickname",
+            "go_type": "string",
+            "type": "text"
+          },
+          {
+            "go_name": "TutorialDone",
+            "column": "tutorial_done",
+            "go_type": "bool",
+            "type": "boolean"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Social",
+      "schema": {
+        "table": "player_social",
+        "fields": [
+          {
+            "go_name": "Likes",
+            "column": "likes",
+            "go_type": "int64",
+            "type": "bigint"
+          }
+        ]
+      }
+    }
+  ],
+  "migrations": [
+    {
+      "name": "004_entities.sql",
+      "sha256": "eb6cec2d0b4d4844f9c001fd3656cc05c053ffe00d5ac0320c7aa6ada90bf1c8"
+    },
+    {
+      "name": "006_entities.sql",
+      "sha256": "4c11f7a686af726ae263241f3f2e620d9f9834e8cb13b01f9bcd3f309d117661"
+    }
+  ]
+}

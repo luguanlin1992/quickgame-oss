@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "files": {
+    "client/assets/scripts/generated/account_pb.ts": "6c53ef7f5c2bb622add85cd028c48b91baf185e3769fd48d81c4bcdfcbabf263",
+    "client/assets/scripts/generated/backpack_pb.ts": "1e00c4339681bc9dce3af51457dcbbbef16bceee44029acfcf1344ede3d36089",
+    "client/assets/scripts/generated/campaign_pb.ts": "b66da611134dd5776e2aef03def18638918014008ea5c48255f1a209058ed948",
+    "client/assets/scripts/generated/commands.ts": "8b16625ec47d7e03d5744e7184a8c2740991fdaa536dd6470c62fa37fc8cf16f",
+    "client/assets/scripts/generated/envelope_pb.ts": "a85be8aeb0ad6e6eb9f105afb19a6c4ba925324ae855dab71569d8e8d52034c3",
+    "client/assets/scripts/generated/framesync_pb.ts": "d1b92fbfdd620f963e16e3de9d4ffc19e6963eb857f2dea667ed78817658e2fe",
+    "client/assets/scripts/generated/gm_pb.ts": "40babd0cde503b5b60b7c20f7cca82fb5bdf33f4caa649834f5300b47ae0b75c",
+    "client/assets/scripts/generated/ping_pb.ts": "801c535c2746fd9d5daec6f0f381985c1255c900beea3d68243e309ffeeb3b97",
+    "client/assets/scripts/generated/talent_pb.ts": "30b106c73167c970e8d60b7a3881bed8c69eaf1637dd680362f8fce866134a83",
+    "server/gen/game/v1/account.pb.go": "b4ad14827823284da6916df0b2b5573c9914eec58b14a7d257fe31099ae2e902",
+    "server/gen/game/v1/backpack.pb.go": "657a751906e6c8a589cc02bf99827470ade332c5611f7f057d1e8434844cc0ab",
+    "server/gen/game/v1/campaign.pb.go": "9cd757f5e927b3a111725222697e2ecdd6cd1f91ac317abca2e59a1a1f2a1d6a",
+    "server/gen/game/v1/commands_gen.go": "647224a0efb8e35538672d29d91c737eef1dc2b74c11c5f6e0e210929734d2d5",
+    "server/gen/game/v1/envelope.pb.go": "560a1b30b9d8eaca044ebff1f6a6b8aa92713da6317de5f8c1314b62063de5b2",
+    "server/gen/game/v1/framesync.pb.go": "4f55dfd1b7987378d90967688ec4d09e5e9117b77435057e6314b63c43163a42",
+    "server/gen/game/v1/gm.pb.go": "14c72f320b0eac2384f15d92716bf54a0f1ec0980fc1004dc391fd02c0f67098",
+    "server/gen/game/v1/ping.pb.go": "524669f29db161dd87b13a2550177fe659b19f829dbc404e76a4f38c3aace03b",
+    "server/gen/game/v1/talent.pb.go": "07adb3a4c51489f1d7408822fce9f7330789691c44ece1b30b07dfb2d6a58b23",
+    "server/internal/game/account/register_gen.go": "085125c34f5b01c93da250e55a4b26da5669353272aababc75e348c1ef624fc0",
+    "server/internal/game/backpack/register_gen.go": "492aaa6b547d1453d11e8f1a44296ad71e4aff6df4bb3ec302bcceb70a6b6663",
+    "server/internal/game/campaign/register_gen.go": "4a0731619f904c603e489238e36cb6c2abab38c37930ca9a0e2d1e9448908f85",
+    "server/internal/game/framesync/register_gen.go": "bfb26c998c7169c783db7df2d0b46d993ec839bd0310dc6895928d4bac6bd7c2",
+    "server/internal/game/gm/register_gen.go": "adf2d1dfbee480416032f9aa05956168e56e14e25674a637e0de29469a148333",
+    "server/internal/game/ping/register_gen.go": "2d967f74782aee987a4fda7878e0ef36c274510c12c8e515ec6b73143e8f72ac",
+    "server/internal/game/routes_gen.go": "dc50c227fc2ff170d8e3d805b48535613e5646aa90a1208c9fd62b976bf18d4d",
+    "server/internal/game/talent/register_gen.go": "a4505b2a344a43efbf2b85171afc3c38c830df640b71290daad9c3e5bdb4ca03"
+  }
+}

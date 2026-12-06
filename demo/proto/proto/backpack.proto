@@ -1,0 +1,169 @@
+syntax = "proto3";
+
+package pj0.v1;
+option go_package = "pj0.local/server/gen/game/v1;gamev1";
+
+enum BackpackResult {
+  BACKPACK_RESULT_OK = 0;
+  BACKPACK_RESULT_LOGIN_REQUIRED = 1;
+  BACKPACK_RESULT_ROLE_REQUIRED = 2;
+  BACKPACK_RESULT_MAX_LEVEL = 3;
+  BACKPACK_RESULT_INSUFFICIENT_ITEMS = 4;
+  BACKPACK_RESULT_LEVEL_CHANGED = 5;
+  BACKPACK_RESULT_INVALID_SLOT = 6;
+  BACKPACK_RESULT_SLOT_CHANGED = 7;
+  BACKPACK_RESULT_NOT_EQUIPMENT = 8;
+  BACKPACK_RESULT_EQUIPMENT_CHANGED = 9;
+  BACKPACK_RESULT_FULL = 10;
+  BACKPACK_RESULT_INVALID_GROWTH = 11;
+  BACKPACK_RESULT_MAX_QUALITY = 12;
+}
+
+message BackpackSlot {
+  int32 slot = 1;
+  int32 item_id = 2;
+  int32 quantity = 3;
+  // 非装备为空。
+  string equipment_slot = 4;
+  EquipmentGrowth growth = 5;
+}
+
+message BackpackExpansionCost {
+  int32 extra_slots = 1;
+  // 道具 ID 对应所需数量。
+  map<int32, int32> costs = 2;
+}
+
+message BackpackItemAttribute {
+  string name = 1;
+  int32 value = 2;
+  string unit = 3;
+}
+
+message BackpackItemDetail {
+  string category = 1;
+  string description = 2;
+  repeated BackpackItemAttribute attributes = 3;
+}
+
+message BackpackState {
+  int32 capacity = 1;
+  int32 expansion_level = 2;
+  // 只返回已占用的格子，格子编号从 1 开始。
+  repeated BackpackSlot slots = 3;
+  // 已达到最高扩容等级时不返回。
+  BackpackExpansionCost next_expansion = 4;
+  // 已占用格子与下一档消耗中涉及的道具名称。
+  map<int32, string> item_names = 5;
+  // 按道具 ID 提供已占用格子的详情，同种道具只返回一份。
+  map<int32, BackpackItemDetail> item_details = 6;
+}
+
+// 1008001_R_查询背包
+message GetBackpackRequest {}
+
+// 1008001_R_查询背包结果
+message GetBackpackResponse {
+  BackpackResult result = 1;
+  BackpackState backpack = 2;
+  repeated EquippedItem equipment = 3;
+}
+
+// 1008002_W_扩容背包
+message ExpandBackpackRequest {
+  // 超时重试沿用相同 ID 和等级。
+  string operation_id = 1;
+  int32 expected_level = 2;
+}
+
+// 1008002_W_扩容背包结果
+message ExpandBackpackResponse {
+  BackpackResult result = 1;
+  BackpackState backpack = 2;
+}
+
+// 1008003_W_移动背包格子
+message MoveBackpackSlotRequest {
+  string operation_id = 1;
+  // 源格和目标格在客户端看到的内容。空目标格只填格号。
+  BackpackSlot source = 2;
+  BackpackSlot target = 3;
+}
+
+// 1008003_W_移动背包格子结果
+message MoveBackpackSlotResponse {
+  BackpackResult result = 1;
+  BackpackState backpack = 2;
+}
+
+// 1008004_W_整理背包
+message OrganizeBackpackRequest {
+  string operation_id = 1;
+}
+
+// 1008004_W_整理背包结果
+message OrganizeBackpackResponse {
+  BackpackResult result = 1;
+  BackpackState backpack = 2;
+}
+
+message EquipmentGrowth {
+  int32 level = 1;
+  int32 quality = 2;
+  // 0 表示装备配置已下架，仅回传等级与品质供移动和卸下校验。
+  int32 level_cap = 3;
+  map<int32, int32> upgrade_costs = 4;
+  int32 merge_required = 5;
+  int32 merge_available = 6;
+  repeated BackpackItemAttribute attributes = 7;
+  string trait = 8;
+}
+
+message EquippedItem {
+  string equipment_slot = 1;
+  int32 item_id = 2;
+  string name = 3;
+  EquipmentGrowth growth = 4;
+  BackpackItemDetail detail = 5;
+}
+
+// 1008005_W_穿戴或卸下装备
+message ChangeEquipmentRequest {
+  string operation_id = 1;
+  string equipment_slot = 2;
+  // 穿戴时提交背包格子的预期内容，卸下时留空。
+  BackpackSlot source = 3;
+  int32 expected_equipped_item_id = 4;
+  int32 expected_level = 5;
+  int32 expected_quality = 6;
+}
+
+// 1008005_W_穿戴或卸下装备结果
+message ChangeEquipmentResponse {
+  BackpackResult result = 1;
+  BackpackState backpack = 2;
+  repeated EquippedItem equipment = 3;
+}
+
+enum EquipmentGrowthAction {
+  EQUIPMENT_GROWTH_ACTION_UNSPECIFIED = 0;
+  EQUIPMENT_GROWTH_ACTION_UPGRADE = 1;
+  EQUIPMENT_GROWTH_ACTION_MERGE = 2;
+}
+
+// 1008006_W_装备成长
+message GrowEquipmentRequest {
+  string operation_id = 1;
+  EquipmentGrowthAction action = 2;
+  oneof target {
+    BackpackSlot source = 3;
+    EquippedItem equipped = 4;
+  }
+}
+
+// 1008006_W_装备成长结果
+message GrowEquipmentResponse {
+  BackpackResult result = 1;
+  BackpackState backpack = 2;
+  repeated EquippedItem equipment = 3;
+}

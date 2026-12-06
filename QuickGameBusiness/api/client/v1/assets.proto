@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package game.client.v1;
+option go_package = "example.local/demo/gen/client/v1;gamev1";
+
+// InventoryItem 是玩家背包中的物品与数量。
+message InventoryItem { int64 item_id = 1; int64 quantity = 2; }
+
+// 1003001_R_查询持久化资产
+message AssetsGetRequest {}
+// 1003001_R_查询持久化资产结果
+message AssetsGetResponse { int64 balance = 1; repeated InventoryItem items = 2; }

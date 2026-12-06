@@ -1,0 +1,144 @@
+syntax = "proto3";
+package game.framework.v1;
+option go_package = "github.com/luguanlin1992/quickgame-oss/QuickGameCore/gen/framework/v1;frameworkv1";
+
+// Kind 区分请求、响应和协商启用的主动推送。
+enum Kind {
+  KIND_UNSPECIFIED = 0;
+  KIND_REQUEST = 1;
+  KIND_RESPONSE = 2;
+  KIND_PUSH = 3; // 主动推送的 request_id 必须为零。
+}
+
+// Code 是框架保留状态码，业务不得复用。
+enum Code {
+  reserved 10 to 12;
+  CODE_OK = 0;
+  CODE_BAD_REQUEST = 1;
+  CODE_UNAUTHENTICATED = 2;
+  CODE_SESSION_REPLACED = 3;
+  CODE_UNKNOWN_COMMAND = 4;
+  CODE_BUSY = 5;
+  CODE_SHUTTING_DOWN = 6;
+  CODE_INTERNAL = 7;
+  CODE_RESULT_UNKNOWN = 8;
+  CODE_RATE_LIMITED = 9;
+  CODE_OPERATION_CONFLICT = 13;
+  CODE_STORAGE_UNAVAILABLE = 14;
+}
+
+// Envelope 保持版本 1 的字段编号和 wire 编码，command/code 由应用扩展。
+message Envelope {
+  uint32 protocol_version = 1;
+  uint32 command = 2;
+  // 每条 TCP 连接内请求 ID 严格递增，服务端原样关联响应。
+  uint64 request_id = 3;
+  Kind kind = 4;
+  uint32 code = 5;
+  bytes body = 6;
+  string message = 7;
+}
+
+message LoginRequest {
+  string ticket = 1;
+  bool accept_push = 2; // 客户端声明具有独立推送分发能力。
+}
+message LoginResponse {
+  uint32 realm_id = 1;
+  int64 player_id = 2;
+  uint64 session_generation = 3;
+  bool push_enabled = 4; // 服务端确认本会话是否启用主动推送。
+}
+
+// PushDeliveryRequest 仅用于经过鉴权的节点内部投递，不包含客户端连接编号。
+message PushDeliveryRequest {
+  uint32 version = 1;
+  uint32 realm_id = 2;
+  int64 player_id = 3;
+  string node_id = 4;
+  int64 epoch = 5;
+  uint32 command = 6;
+  bytes body = 7;
+}
+// PushStatus 只表达入队结果；ACCEPTED 不代表客户端收到消息。
+enum PushStatus {
+  PUSH_ACCEPTED = 0;
+  PUSH_OFFLINE = 1;
+  PUSH_STALE_OWNER = 2;
+  PUSH_BACKPRESSURE = 3;
+  PUSH_DRAINING = 4;
+  PUSH_UNAVAILABLE = 5;
+  PUSH_RESULT_UNKNOWN = 6;
+  PUSH_INVALID_MESSAGE = 7;
+  PUSH_UNAUTHORIZED = 8;
+  PUSH_UNSUPPORTED = 9;
+  PUSH_DISABLED = 10;
+  PUSH_NOT_READY = 11;
+}
+// PushDeliveryResponse 的 version 必须为 1，拒绝把默认空响应当作成功。
+message PushDeliveryResponse { uint32 version = 1; PushStatus status = 2; }
+
+// PushService 仅供节点内部在线投递，调用必须携带独立认证信息。
+service PushService {
+  // Deliver 成功仅表示目标连接入队；传输失败可能结果未知，禁止业务层盲目重投。
+  rpc Deliver(PushDeliveryRequest) returns (PushDeliveryResponse);
+}
+
+// PlayerCommandRequest 携带完整稳定信封与投递时观察到的目标归属。
+message PlayerCommandRequest {
+  // 请求版本固定为 1。
+  uint32 version = 1;
+  // 来源身份由经过内部认证的调用方提供，不信任客户端自报值。
+  uint32 source_realm_id = 2;
+  int64 source_player_id = 3;
+  // 目标身份必须与 Redis 信封一致。
+  uint32 target_realm_id = 4;
+  int64 target_player_id = 5;
+  // 内部命令编号，使用 playercmd 保留区间。
+  uint32 command = 6;
+  // 原始操作 ID 在所有重试中保持不变。
+  string operation_id = 7;
+  // 信封创建时间的 Unix 纳秒；不参与请求摘要。
+  int64 created_at_unix_nano = 8;
+  // 确定性 protobuf 业务载荷。
+  bytes body = 9;
+  // 投递时观察到的目标 owner；接收端仍需在 actor 中再次校验。
+  string owner_node_id = 10;
+  int64 owner_epoch = 11;
+}
+
+// PlayerCommandStatus 表达目标 actor 的命令终结结果，不能与 PushStatus 混用。
+enum PlayerCommandStatus {
+  PLAYER_COMMAND_STATUS_UNSPECIFIED = 0;
+  // Deferred 发布成功，目标状态已在内存工作副本生效。
+  PLAYER_COMMAND_STATUS_APPLIED = 1;
+  // 预期 owner/epoch 已过期，可重新查询权威归属。
+  PLAYER_COMMAND_STATUS_STALE_OWNER = 2;
+  // 接收端暂时没有容量或正在排空。
+  PLAYER_COMMAND_STATUS_BUSY = 3;
+  // 目标玩家或命令注册项不存在。
+  PLAYER_COMMAND_STATUS_NOT_FOUND = 4;
+  // 同一操作 ID 已关联不同请求内容。
+  PLAYER_COMMAND_STATUS_CONFLICT = 5;
+  // 目标业务规则明确拒绝请求。
+  PLAYER_COMMAND_STATUS_BUSINESS_REJECTED = 6;
+  // 信封、版本或载荷违反协议。
+  PLAYER_COMMAND_STATUS_INVALID = 7;
+  // 执行或确认结果无法判定，须以同一操作 ID 重试。
+  PLAYER_COMMAND_STATUS_RESULT_UNKNOWN = 8;
+  // 内部服务当前不可用，执行结果未被确认。
+  PLAYER_COMMAND_STATUS_UNAVAILABLE = 9;
+  // 调用方未通过内部身份认证。
+  PLAYER_COMMAND_STATUS_UNAUTHORIZED = 10;
+}
+
+// PlayerCommandResponse 的 version 必须为 1，默认空响应不表示 Applied。
+message PlayerCommandResponse {
+  uint32 version = 1;
+  PlayerCommandStatus status = 2;
+}
+
+// PlayerCommandService 是经过独立内部认证的单跳命令执行入口。
+service PlayerCommandService {
+  rpc Execute(PlayerCommandRequest) returns (PlayerCommandResponse);
+}

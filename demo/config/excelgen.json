@@ -1,0 +1,6 @@
+{
+  "excel_dir": "excel",
+  "json_dir": "json",
+  "go_dir": "../server/gen/configdata",
+  "go_package": "configdata"
+}

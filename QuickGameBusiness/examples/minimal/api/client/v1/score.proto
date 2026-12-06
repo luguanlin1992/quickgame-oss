@@ -1,0 +1,25 @@
+syntax = "proto3";
+package minimal.client.v1;
+option go_package = "example.local/minimal/gen/client/v1;minimalv1";
+
+// 4001001_N_增加玩家积分
+message AddScoreRequest { sint64 delta = 1; }
+// 4001001_N_增加玩家积分结果
+message AddScoreResponse { sint64 score = 1; }
+
+// 4001002_W_修改玩家昵称
+message UpdateNicknameRequest {
+  string operation_id = 1;
+  string nickname = 2;
+}
+// 4001002_W_修改玩家昵称结果
+message UpdateNicknameResponse { string nickname = 1; }
+
+// 4001003_R_查询道具配置
+message GetItemRequest { int64 item_id = 1; }
+// 4001003_R_查询道具配置结果
+message GetItemResponse {
+  int64 item_id = 1;
+  string name = 2;
+  int64 max_stack = 3;
+}

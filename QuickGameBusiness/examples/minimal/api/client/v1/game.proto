@@ -1,0 +1,5 @@
+syntax = "proto3";
+package minimal.client.v1;
+option go_package = "example.local/minimal/gen/client/v1;minimalv1";
+// Command 仅保留框架登录命令。
+enum Command { COMMAND_UNSPECIFIED = 0; COMMAND_LOGIN = 1; }

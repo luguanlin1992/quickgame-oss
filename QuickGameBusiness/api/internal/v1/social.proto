@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package game.internal.v1;
+option go_package = "example.local/demo/gen/command/v1;commandv1";
+
+// 0x70000001 接收一次点赞；来源身份由内部命令信封可信注入。
+message LikeReceived {}

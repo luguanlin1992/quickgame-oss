@@ -1,0 +1,9 @@
+{
+  "name": "quickgame-kcp",
+  "version": "1.0.0",
+  "author": "QuickGame",
+  "engine-version": ">=3.8.0",
+  "disabled": false,
+  "platforms": ["mac", "ios", "iphonesimulator"],
+  "modules": [{ "target": "quickgame_frame_kcp" }]
+}

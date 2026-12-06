@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package pj0.v1;
+option go_package = "pj0.local/server/gen/game/v1;gamev1";
+
+// 1012001_N_查询帧同步服务地址
+// @stateless
+message GetFrameSyncEndpointsRequest {}
+
+message FrameSyncEndpoint {
+  string websocket_url = 1;
+  string kcp_url = 2;
+}
+
+// 1012001_N_帧同步服务地址
+message GetFrameSyncEndpointsResponse {
+  // 旧客户端使用首个可用实例。
+  string websocket_url = 1;
+  string kcp_url = 2;
+  repeated FrameSyncEndpoint instances = 3;
+}

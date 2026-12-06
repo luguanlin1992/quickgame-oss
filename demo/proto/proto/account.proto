@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package pj0.v1;
+option go_package = "pj0.local/server/gen/game/v1;gamev1";
+
+enum AccountResult {
+  ACCOUNT_RESULT_OK = 0;
+  ACCOUNT_RESULT_INVALID_USERNAME = 1;
+  ACCOUNT_RESULT_INVALID_PASSWORD = 2;
+  ACCOUNT_RESULT_WRONG_PASSWORD = 3;
+  ACCOUNT_RESULT_LOGIN_REQUIRED = 4;
+  ACCOUNT_RESULT_INVALID_ROLE_NAME = 5;
+  ACCOUNT_RESULT_ROLE_EXISTS = 6;
+  ACCOUNT_RESULT_ALREADY_LOGGED_IN = 7;
+}
+
+// 1007001_N_密码登录
+message PasswordLoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+// 1007001_N_密码登录结果
+message PasswordLoginResponse {
+  AccountResult result = 1;
+  string role_name = 2;
+}
+
+// 1007002_N_快捷登录
+message QuickLoginRequest {
+  string username = 1;
+}
+
+// 1007002_N_快捷登录结果
+message QuickLoginResponse {
+  AccountResult result = 1;
+  string role_name = 2;
+}
+
+// 1007003_W_创建角色
+message CreateRoleRequest {
+  string name = 1;
+  // 同一次建角重试沿用相同的操作 ID。
+  string operation_id = 2;
+}
+
+// 1007003_W_创建角色结果
+message CreateRoleResponse {
+  AccountResult result = 1;
+  string role_name = 2;
+}

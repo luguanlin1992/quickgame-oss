@@ -1,0 +1,97 @@
+{
+  "1004": {
+    "attributes": {
+      "2": 6
+    },
+    "id": 1004,
+    "levelAttributes": {
+      "2": 2
+    },
+    "qualityAttributes": {
+      "2": 3,
+      "4": -30
+    },
+    "slot": "weapon",
+    "weaponMode": "single",
+    "weaponParams": {
+      "projectileCount": 1,
+      "hitLimit": 1,
+      "damageBps": 10000,
+      "intervalBps": 8500
+    }
+  },
+  "1005": {
+    "attributes": {
+      "6": 3
+    },
+    "id": 1005,
+    "levelAttributes": {
+      "6": 1
+    },
+    "qualityAttributes": {
+      "6": 2
+    },
+    "slot": "shield"
+  },
+  "1006": {
+    "attributes": {
+      "1": 20,
+      "6": 1
+    },
+    "id": 1006,
+    "levelAttributes": {
+      "1": 4
+    },
+    "qualityAttributes": {
+      "1": 8,
+      "6": 1
+    },
+    "slot": "armor"
+  },
+  "1007": {
+    "attributes": {
+      "2": 4,
+      "4": 100
+    },
+    "id": 1007,
+    "levelAttributes": {
+      "2": 2
+    },
+    "qualityAttributes": {
+      "2": 2
+    },
+    "slot": "weapon",
+    "weaponMode": "scatter",
+    "weaponParams": {
+      "projectileCount": 3,
+      "projectileCountPerQuality": 1,
+      "spreadMilli": 240,
+      "hitLimit": 1,
+      "damageBps": 4500,
+      "intervalBps": 10000,
+      "range": 150
+    }
+  },
+  "1008": {
+    "attributes": {
+      "2": 9,
+      "4": 120
+    },
+    "id": 1008,
+    "levelAttributes": {
+      "2": 3
+    },
+    "qualityAttributes": {
+      "2": 4
+    },
+    "slot": "weapon",
+    "weaponMode": "pierce",
+    "weaponParams": {
+      "projectileCount": 1,
+      "hitLimit": 2,
+      "hitLimitPerQuality": 1,
+      "damageBps": 10000,
+      "intervalBps": 11000
+    }
+  }
+}

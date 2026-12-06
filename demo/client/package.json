@@ -1,0 +1,18 @@
+{
+  "name": "quickgame-demo-client",
+  "uuid": "feaccd33-0678-4af3-bf0d-e605f86f3266",
+  "version": "0.1.0",
+  "creator": {
+    "version": "3.8.8"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "2.17.0"
+  },
+  "devDependencies": {
+    "@bufbuild/protoc-gen-es": "2.17.0",
+    "typescript": "5.4.5"
+  },
+  "scripts": {
+    "test": "tsc --target ES2020 --module Node16 --skipLibCheck --outDir temp/wire-test assets/scripts/ping-wire.ts assets/scripts/generated/account_pb.ts assets/scripts/backpack-gm.ts assets/scripts/gm-client.ts assets/scripts/campaign-battle.ts assets/scripts/battle-sounds.ts assets/scripts/campaign-challenge.ts assets/scripts/frame-sync.ts assets/scripts/coop-campaign.ts && node --test tests/*.test.cjs"
+  }
+}

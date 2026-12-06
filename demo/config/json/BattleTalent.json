@@ -1,0 +1,32 @@
+{
+  "1": {
+    "attributes": {
+      "1": 12
+    },
+    "code": "health",
+    "description": "每级增加 12 点生命上限",
+    "id": 1,
+    "maxRank": 2,
+    "name": "体能训练"
+  },
+  "2": {
+    "attributes": {
+      "2": 3
+    },
+    "code": "attack",
+    "description": "每级增加 3 点攻击",
+    "id": 2,
+    "maxRank": 2,
+    "name": "火力训练"
+  },
+  "3": {
+    "attributes": {
+      "6": 1
+    },
+    "code": "armor",
+    "description": "每级增加 1 点护甲",
+    "id": 3,
+    "maxRank": 2,
+    "name": "防护训练"
+  }
+}

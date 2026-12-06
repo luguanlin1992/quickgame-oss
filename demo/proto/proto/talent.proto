@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package pj0.v1;
+option go_package = "pj0.local/server/gen/game/v1;gamev1";
+
+enum TalentResult {
+  TALENT_RESULT_OK = 0;
+  TALENT_RESULT_LOGIN_REQUIRED = 1;
+  TALENT_RESULT_ROLE_REQUIRED = 2;
+  TALENT_RESULT_INVALID = 3;
+  TALENT_RESULT_NO_POINTS = 4;
+  TALENT_RESULT_MAX_RANK = 5;
+}
+
+message TalentNode {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  int32 rank = 4;
+  int32 max_rank = 5;
+}
+
+message TalentState {
+  int32 available_points = 1;
+  repeated TalentNode nodes = 2;
+}
+
+// 1011001_R_查询角色天赋
+message GetTalentsRequest {}
+
+// 1011001_R_查询角色天赋结果
+message GetTalentsResponse {
+  TalentResult result = 1;
+  TalentState state = 2;
+}
+
+// 1011002_W_点亮角色天赋
+message AllocateTalentRequest {
+  string operation_id = 1;
+  string talent_id = 2;
+}
+
+// 1011002_W_点亮角色天赋结果
+message AllocateTalentResponse {
+  TalentResult result = 1;
+  TalentState state = 2;
+}

@@ -1,0 +1,148 @@
+syntax = "proto3";
+
+package pj0.v1;
+option go_package = "pj0.local/server/gen/game/v1;gamev1";
+
+enum CampaignResult {
+  CAMPAIGN_RESULT_OK = 0;
+  CAMPAIGN_RESULT_LOGIN_REQUIRED = 1;
+  CAMPAIGN_RESULT_ROLE_REQUIRED = 2;
+  CAMPAIGN_RESULT_INVALID_STAGE = 3;
+  CAMPAIGN_RESULT_LOCKED_STAGE = 4;
+  CAMPAIGN_RESULT_BACKPACK_FULL = 5;
+  CAMPAIGN_RESULT_INVALID_RUN = 6;
+  CAMPAIGN_RESULT_RUN_NOT_READY = 7;
+  CAMPAIGN_RESULT_CHALLENGE_LOCKED = 8;
+}
+
+// 1010001_R_查询主线关卡进度
+message GetCampaignProgressRequest {}
+
+// 1010001_R_查询主线关卡进度结果
+message GetCampaignProgressResponse {
+  CampaignResult result = 1;
+  // 主线顺序解锁，0 表示还没有通关记录。
+  int32 highest_cleared = 2;
+  repeated CampaignStageDefinition stages = 3;
+}
+
+message CampaignStageDefinition {
+  int32 id = 1;
+  string name = 2;
+  int32 duration_ms = 3;
+  repeated CampaignWaveDefinition waves = 4;
+  reserved 5;
+  reserved "boss_health";
+  int32 boss_first_warning_ms = 6;
+  int32 boss_warning_ms = 7;
+  int32 boss_recovery_ms = 8;
+  // solo：单人主线；coop：双人合作。
+  string map_type = 9;
+  // BattleMonster 表中的首领记录 ID。
+  int32 boss_monster_id = 10;
+  // 单人关普通重打的奖励。挑战模式按两倍发放。
+  repeated CampaignReward repeat_clear_rewards = 11;
+}
+
+message CampaignWaveDefinition {
+  int32 at_ms = 1;
+  int32 interval_ms = 2;
+  int32 amount = 3;
+  reserved 4;
+  reserved "kind";
+  // BattleMonster 表中的普通怪记录 ID。
+  int32 monster_id = 5;
+}
+
+// 1010002_W_记录主线关卡通关
+message ClearCampaignStageRequest {
+  string operation_id = 1;
+  int32 stage_id = 2;
+  // 单人开战凭证。历史客户端的空值仅允许领取一次性奖励。
+  string run_id = 3;
+}
+
+message CampaignReward {
+  int32 item_id = 1;
+  string name = 2;
+  int32 quantity = 3;
+}
+
+// 1010002_W_记录主线关卡通关结果
+message ClearCampaignStageResponse {
+  CampaignResult result = 1;
+  int32 highest_cleared = 2;
+  // 本次入账的首通奖励、一次性工坊补给或重打奖励。
+  repeated CampaignReward rewards = 3;
+}
+
+// 1010003_W_创建单人战斗并读取开战快照
+message StartCampaignBattleRequest {
+  int32 stage_id = 1;
+  string operation_id = 2;
+  bool challenge = 3;
+}
+
+// 1010003_W_创建单人战斗并读取开战快照结果
+message StartCampaignBattleResponse {
+  CampaignResult result = 1;
+  CampaignStageDefinition stage = 2;
+  CampaignBattleSetup setup = 3;
+  string config_version = 4;
+  // 合作开战快照不分配单人凭证。
+  string run_id = 5;
+}
+
+message CampaignBattleSetup {
+  int32 player_level = 1;
+  map<int32, int32> initial_attributes = 2;
+  BattleProgressionDefinition progression = 3;
+  repeated BattleSkillDefinition skills = 4;
+  repeated BattleMonsterDefinition monsters = 5;
+  WeaponAttackDefinition weapon_attack = 6;
+}
+
+message WeaponAttackDefinition {
+  string name = 1;
+  int32 projectile_count = 2;
+  int32 spread_milli = 3;
+  int32 hit_limit = 4;
+  int32 damage_bps = 5;
+  int32 interval_bps = 6;
+  int32 range = 7;
+}
+
+message BattleProgressionDefinition {
+  int32 initial_xp = 1;
+  int32 xp_per_level = 2;
+  map<int32, int32> attributes = 3;
+  int32 coop_skill_choice_interval = 4;
+  map<string, int32> modifiers = 5;
+}
+
+message BattleSkillDefinition {
+  string code = 1;
+  string category = 2;
+  string name = 3;
+  string description = 4;
+  int32 max_rank = 5;
+  map<string, int32> params = 6;
+  map<int32, int32> attributes = 7;
+}
+
+message BattleMonsterDefinition {
+  string kind = 1;
+  int32 health = 2;
+  int32 speed = 3;
+  int32 radius = 4;
+  int32 damage = 5;
+  int32 xp = 6;
+  int32 windup_ms = 7;
+  int32 recovery_ms = 8;
+  int32 chilled_speed_bps = 9;
+  int32 slam_damage = 10;
+  int32 slam_damage_per_stage = 11;
+  int32 slam_radius = 12;
+  int32 slam_radius_per_stage = 13;
+  int32 id = 14;
+}

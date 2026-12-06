@@ -1,0 +1,38 @@
+{
+  "1": {
+    "code": "maxHealth",
+    "id": 1,
+    "name": "生命上限",
+    "unit": "点"
+  },
+  "2": {
+    "code": "attack",
+    "id": 2,
+    "name": "攻击力",
+    "unit": "点"
+  },
+  "3": {
+    "code": "moveSpeed",
+    "id": 3,
+    "name": "移动速度",
+    "unit": "像素/秒"
+  },
+  "4": {
+    "code": "fireIntervalMs",
+    "id": 4,
+    "name": "射击间隔",
+    "unit": "毫秒"
+  },
+  "5": {
+    "code": "pickupRange",
+    "id": 5,
+    "name": "拾取范围",
+    "unit": "像素"
+  },
+  "6": {
+    "code": "armor",
+    "id": 6,
+    "name": "护甲",
+    "unit": "点"
+  }
+}

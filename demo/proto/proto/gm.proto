@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package pj0.v1;
+option go_package = "pj0.local/server/gen/game/v1;gamev1";
+
+// GM 命令的业务结果，协议校验和幂等冲突仍使用信封错误码。
+enum GMResult {
+  GM_RESULT_OK = 0;
+  GM_RESULT_DISABLED = 1;
+  GM_RESULT_LOGIN_REQUIRED = 2;
+  GM_RESULT_UNKNOWN_ACTION = 3;
+  GM_RESULT_INVALID_ARGUMENT = 4;
+  GM_RESULT_REJECTED = 5;
+}
+
+// 1009001_W_执行GM命令
+message GMExecuteRequest {
+  // 同一次操作重试时保持 ID 和请求内容一致。
+  string operation_id = 1;
+  // 模块名和动作名，例如 backpack.addItem。
+  string action = 2;
+  // 由动作所属模块解析，例如 "1001 5"。
+  string params = 3;
+}
+
+// 1009001_W_执行GM命令结果
+message GMExecuteResponse {
+  GMResult result = 1;
+  // 模块提供的可公开业务错误说明。
+  string message = 2;
+}

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package game.client.v1;
+option go_package = "example.local/demo/gen/client/v1;gamev1";
+
+// 1004001_R_查询玩家资料
+message ProfileGetRequest {}
+// 1004001_R_查询玩家资料结果
+message ProfileGetResponse { string nickname = 1; int64 level = 2; bool tutorial_done = 3; }
+
+// 1004002_W_修改玩家昵称
+message ProfileRenameRequest {
+  // 同一次改名重试必须复用该 ID。
+  string operation_id = 1;
+  string nickname = 2;
+}
+// 1004002_W_修改玩家昵称结果
+message ProfileRenameResponse { string nickname = 1; }

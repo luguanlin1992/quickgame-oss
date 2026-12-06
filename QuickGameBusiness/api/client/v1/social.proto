@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package game.client.v1;
+option go_package = "example.local/demo/gen/client/v1;gamev1";
+
+// 1008001_N_向目标玩家点赞
+// @stateless
+message SocialLikeRequest {
+  uint32 realm_id = 1;
+  int64 player_id = 2;
+  string operation_id = 3;
+}
+// 1008001_N_点赞已接收；accepted 仅表示命令已入队，不代表已生效
+message SocialLikeResponse { bool accepted = 1; }
+
+// 1008002_R_查询当前玩家累计收到的点赞数
+message SocialGetRequest {}
+// 1008002_R_查询累计收到的点赞数结果
+message SocialGetResponse { int64 likes = 1; }

@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package pj0.v1;
+option go_package = "pj0.local/server/gen/game/v1;gamev1";
+
+// 1006001_N_心跳
+// @stateless
+message PingRequest {}
+
+// 1006001_N_心跳结果
+message PingResponse {
+  int64 server_unix_milli = 1;
+}

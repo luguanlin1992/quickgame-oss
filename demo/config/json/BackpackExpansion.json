@@ -1,0 +1,23 @@
+{
+  "1": {
+    "costs": {
+      "1003": 1
+    },
+    "extraSlots": 5,
+    "level": 1
+  },
+  "2": {
+    "costs": {
+      "1003": 2
+    },
+    "extraSlots": 5,
+    "level": 2
+  },
+  "3": {
+    "costs": {
+      "1003": 3
+    },
+    "extraSlots": 5,
+    "level": 3
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "initialAttributes": {"1": 100, "2": 24, "3": 158, "4": 470, "5": 94, "6": 0},
+  "progression": {"attributes": {"1": 3, "2": 1}, "initialXp": 4, "xpPerLevel": 2, "coopSkillChoiceInterval": 2},
+  "skills": [
+    {"attributes": {}, "category": "basic", "code": "shot", "description": "自动射击", "maxRank": 1, "name": "主炮", "params": {"attackBps": 10000, "projectileSpeed": 580, "lifetimeMs": 1300}},
+    {"attributes": {}, "category": "weapon", "code": "chain", "description": "连锁伤害，升级增加跳跃次数", "maxRank": 4, "name": "跃迁闪电", "params": {"damage": 19, "damagePerRank": 5, "falloff": 3, "minDamage": 8, "cooldownMs": 1750, "range": 160, "jumpRange": 86, "extraCount": 1}},
+    {"attributes": {}, "category": "weapon", "code": "frost", "description": "冰爆伤害并减速附近敌群", "maxRank": 4, "name": "冰爆", "params": {"damage": 9, "damagePerRank": 6, "cooldownMs": 2700, "range": 150, "radius": 43, "radiusPerRank": 8, "durationMs": 1200, "durationPerRankMs": 350}},
+    {"attributes": {}, "category": "weapon", "code": "orbit", "description": "旋刃持续切割，升级增加旋刃数", "maxRank": 4, "name": "环身旋刃", "params": {"damage": 7, "damagePerRank": 4, "cooldownMs": 340, "radius": 47, "hitRadius": 11, "extraCount": 1, "rotationMilli": 4500}},
+    {"attributes": {}, "category": "weapon", "code": "aura", "description": "周期性震击身边敌人", "maxRank": 4, "name": "电磁脉冲", "params": {"damagePerRank": 12, "cooldownMs": 800, "radius": 70, "radiusPerRank": 8}},
+    {"attributes": {}, "category": "weapon", "code": "meteor", "description": "标记敌群，延迟落地爆炸", "maxRank": 4, "name": "陨火打击", "params": {"damage": 24, "damagePerRank": 9, "cooldownMs": 3200, "radius": 49, "radiusPerRank": 6, "delayMs": 520}},
+    {"attributes": {}, "category": "weapon", "code": "split", "description": "主炮两侧发射额外弹丸", "maxRank": 4, "name": "扇形副炮", "params": {"attackBps": 3000, "attackPerRankBps": 1200, "angleMilli": 250}},
+    {"attributes": {}, "category": "defense", "code": "shield", "description": "抵挡一次伤害，升级缩短充能", "maxRank": 4, "name": "相位护盾", "params": {"cooldownMs": 13000, "cooldownReductionMs": 2000}},
+    {"attributes": {"2": 9}, "category": "passive", "code": "power", "description": "提高攻击力", "maxRank": 4, "name": "重型弹药", "params": {}},
+    {"attributes": {}, "category": "passive", "code": "rate", "description": "缩短射击间隔", "maxRank": 4, "name": "快速装填", "params": {"fireReductionBps": 1600}},
+    {"attributes": {"3": 16}, "category": "passive", "code": "speed", "description": "提高移动速度", "maxRank": 4, "name": "战术靴", "params": {}},
+    {"attributes": {"1": 20}, "category": "passive", "code": "vitality", "description": "提高生命上限并恢复生命", "maxRank": 4, "name": "急救强化", "params": {"heal": 40}},
+    {"attributes": {"5": 32}, "category": "passive", "code": "magnet", "description": "扩大经验拾取范围", "maxRank": 4, "name": "磁吸装置", "params": {}}
+  ],
+  "monsters": [
+    {"chilledSpeedBps": 4300, "damage": 9, "health": 23, "id": 1, "kind": "walker", "radius": 11, "recoveryMs": 480, "speed": 57, "windupMs": 240, "xp": 1},
+    {"chilledSpeedBps": 4300, "damage": 10, "health": 17, "id": 2, "kind": "runner", "radius": 9, "recoveryMs": 480, "speed": 101, "windupMs": 160, "xp": 1},
+    {"chilledSpeedBps": 4300, "damage": 16, "health": 56, "id": 3, "kind": "brute", "radius": 15, "recoveryMs": 480, "speed": 54, "windupMs": 380, "xp": 3},
+    {"chilledSpeedBps": 7800, "damage": 22, "health": 250, "id": 4, "kind": "boss", "radius": 25, "recoveryMs": 480, "slamDamage": 16, "slamDamagePerStage": 3, "slamRadius": 57, "slamRadiusPerStage": 4, "speed": 84, "windupMs": 320, "xp": 0}
+  ]
+}

@@ -1,0 +1,624 @@
+{
+  "1": {
+    "bossFirstWarningMs": 1100,
+    "bossMonsterId": 4,
+    "bossRecoveryMs": 3600,
+    "bossWarningMs": 850,
+    "durationMs": 45000,
+    "firstClearRewards": {
+      "1001": 2,
+      "1002": 100,
+      "1004": 1
+    },
+    "id": 1,
+    "mapType": "solo",
+    "name": "废弃街区",
+    "repeatClearRewards": {
+      "1002": 30,
+      "1009": 2
+    },
+    "waves": [
+      {
+        "atMs": 0,
+        "intervalMs": 950,
+        "amount": 1,
+        "monsterId": 1
+      },
+      {
+        "atMs": 14000,
+        "intervalMs": 800,
+        "amount": 2,
+        "monsterId": 1
+      },
+      {
+        "atMs": 25000,
+        "intervalMs": 1450,
+        "amount": 1,
+        "monsterId": 8
+      },
+      {
+        "atMs": 35000,
+        "intervalMs": 750,
+        "amount": 2,
+        "monsterId": 2
+      }
+    ],
+    "workshopRewards": {
+      "1004": 4,
+      "1009": 8
+    }
+  },
+  "10": {
+    "bossFirstWarningMs": 1050,
+    "bossMonsterId": 30,
+    "bossRecoveryMs": 2850,
+    "bossWarningMs": 900,
+    "durationMs": 165000,
+    "firstClearRewards": {
+      "1002": 1050,
+      "1003": 3,
+      "1009": 20
+    },
+    "id": 10,
+    "mapType": "solo",
+    "name": "终焉堡垒",
+    "repeatClearRewards": {
+      "1002": 165,
+      "1009": 11
+    },
+    "waves": [
+      {
+        "atMs": 0,
+        "intervalMs": 1540,
+        "amount": 1,
+        "monsterId": 23
+      },
+      {
+        "atMs": 20400,
+        "intervalMs": 1046,
+        "amount": 2,
+        "monsterId": 17
+      },
+      {
+        "atMs": 48000,
+        "intervalMs": 946,
+        "amount": 2,
+        "monsterId": 22
+      },
+      {
+        "atMs": 78800,
+        "intervalMs": 876,
+        "amount": 2,
+        "monsterId": 20
+      },
+      {
+        "atMs": 113400,
+        "intervalMs": 836,
+        "amount": 2,
+        "monsterId": 21
+      },
+      {
+        "atMs": 143400,
+        "intervalMs": 736,
+        "amount": 3,
+        "monsterId": 23
+      }
+    ],
+    "workshopRewards": {
+      "1009": 22
+    }
+  },
+  "1001": {
+    "bossFirstWarningMs": 1250,
+    "bossMonsterId": 7,
+    "bossRecoveryMs": 2900,
+    "bossWarningMs": 950,
+    "durationMs": 60000,
+    "firstClearRewards": {},
+    "id": 1001,
+    "mapType": "coop",
+    "name": "双人据点",
+    "repeatClearRewards": {},
+    "waves": [
+      {
+        "atMs": 0,
+        "intervalMs": 780,
+        "amount": 2,
+        "monsterId": 1
+      },
+      {
+        "atMs": 12000,
+        "intervalMs": 850,
+        "amount": 2,
+        "monsterId": 8
+      },
+      {
+        "atMs": 24000,
+        "intervalMs": 1100,
+        "amount": 2,
+        "monsterId": 9
+      },
+      {
+        "atMs": 35000,
+        "intervalMs": 1000,
+        "amount": 2,
+        "monsterId": 10
+      },
+      {
+        "atMs": 49000,
+        "intervalMs": 720,
+        "amount": 3,
+        "monsterId": 2
+      }
+    ],
+    "workshopRewards": {}
+  },
+  "2": {
+    "bossFirstWarningMs": 1100,
+    "bossMonsterId": 5,
+    "bossRecoveryMs": 3600,
+    "bossWarningMs": 850,
+    "durationMs": 60000,
+    "firstClearRewards": {
+      "1002": 200,
+      "1003": 1,
+      "1005": 1
+    },
+    "id": 2,
+    "mapType": "solo",
+    "name": "封锁车站",
+    "repeatClearRewards": {
+      "1002": 45,
+      "1009": 3
+    },
+    "waves": [
+      {
+        "atMs": 0,
+        "intervalMs": 850,
+        "amount": 2,
+        "monsterId": 1
+      },
+      {
+        "atMs": 17000,
+        "intervalMs": 700,
+        "amount": 2,
+        "monsterId": 2
+      },
+      {
+        "atMs": 29000,
+        "intervalMs": 1500,
+        "amount": 1,
+        "monsterId": 9
+      },
+      {
+        "atMs": 44000,
+        "intervalMs": 880,
+        "amount": 2,
+        "monsterId": 3
+      }
+    ],
+    "workshopRewards": {
+      "1005": 4,
+      "1007": 5,
+      "1009": 12
+    }
+  },
+  "3": {
+    "bossFirstWarningMs": 1100,
+    "bossMonsterId": 6,
+    "bossRecoveryMs": 3600,
+    "bossWarningMs": 850,
+    "durationMs": 75000,
+    "firstClearRewards": {
+      "1002": 350,
+      "1003": 2,
+      "1006": 1
+    },
+    "id": 3,
+    "mapType": "solo",
+    "name": "隔离中心",
+    "repeatClearRewards": {
+      "1002": 60,
+      "1009": 4
+    },
+    "waves": [
+      {
+        "atMs": 0,
+        "intervalMs": 800,
+        "amount": 2,
+        "monsterId": 2
+      },
+      {
+        "atMs": 17000,
+        "intervalMs": 1250,
+        "amount": 1,
+        "monsterId": 10
+      },
+      {
+        "atMs": 33000,
+        "intervalMs": 1000,
+        "amount": 2,
+        "monsterId": 8
+      },
+      {
+        "atMs": 49000,
+        "intervalMs": 1320,
+        "amount": 2,
+        "monsterId": 9
+      },
+      {
+        "atMs": 63000,
+        "intervalMs": 860,
+        "amount": 2,
+        "monsterId": 10
+      }
+    ],
+    "workshopRewards": {
+      "1006": 4,
+      "1008": 5,
+      "1009": 16
+    }
+  },
+  "4": {
+    "bossFirstWarningMs": 1050,
+    "bossMonsterId": 24,
+    "bossRecoveryMs": 3300,
+    "bossWarningMs": 1050,
+    "durationMs": 165000,
+    "firstClearRewards": {
+      "1002": 450,
+      "1003": 1,
+      "1009": 8
+    },
+    "id": 4,
+    "mapType": "solo",
+    "name": "潮汐泵站",
+    "repeatClearRewards": {
+      "1002": 75,
+      "1009": 5
+    },
+    "waves": [
+      {
+        "atMs": 0,
+        "intervalMs": 1280,
+        "amount": 1,
+        "monsterId": 12
+      },
+      {
+        "atMs": 24000,
+        "intervalMs": 1160,
+        "amount": 2,
+        "monsterId": 11
+      },
+      {
+        "atMs": 51000,
+        "intervalMs": 1060,
+        "amount": 2,
+        "monsterId": 2
+      },
+      {
+        "atMs": 80000,
+        "intervalMs": 990,
+        "amount": 2,
+        "monsterId": 12
+      },
+      {
+        "atMs": 111000,
+        "intervalMs": 950,
+        "amount": 2,
+        "monsterId": 11
+      },
+      {
+        "atMs": 141000,
+        "intervalMs": 850,
+        "amount": 2,
+        "monsterId": 13
+      }
+    ],
+    "workshopRewards": {
+      "1009": 10
+    }
+  },
+  "5": {
+    "bossFirstWarningMs": 1050,
+    "bossMonsterId": 25,
+    "bossRecoveryMs": 3200,
+    "bossWarningMs": 1025,
+    "durationMs": 165000,
+    "firstClearRewards": {
+      "1002": 550,
+      "1003": 1,
+      "1009": 10
+    },
+    "id": 5,
+    "mapType": "solo",
+    "name": "锈轨废料场",
+    "repeatClearRewards": {
+      "1002": 90,
+      "1009": 6
+    },
+    "waves": [
+      {
+        "atMs": 0,
+        "intervalMs": 1261,
+        "amount": 1,
+        "monsterId": 14
+      },
+      {
+        "atMs": 23400,
+        "intervalMs": 1141,
+        "amount": 2,
+        "monsterId": 12
+      },
+      {
+        "atMs": 50500,
+        "intervalMs": 1041,
+        "amount": 2,
+        "monsterId": 13
+      },
+      {
+        "atMs": 79800,
+        "intervalMs": 971,
+        "amount": 2,
+        "monsterId": 17
+      },
+      {
+        "atMs": 111400,
+        "intervalMs": 931,
+        "amount": 2,
+        "monsterId": 14
+      },
+      {
+        "atMs": 141400,
+        "intervalMs": 831,
+        "amount": 2,
+        "monsterId": 13
+      }
+    ],
+    "workshopRewards": {
+      "1009": 12,
+      "1007": 1
+    }
+  },
+  "6": {
+    "bossFirstWarningMs": 1050,
+    "bossMonsterId": 26,
+    "bossRecoveryMs": 3150,
+    "bossWarningMs": 1000,
+    "durationMs": 165000,
+    "firstClearRewards": {
+      "1002": 650,
+      "1003": 1,
+      "1009": 12
+    },
+    "id": 6,
+    "mapType": "solo",
+    "name": "孢光温室",
+    "repeatClearRewards": {
+      "1002": 105,
+      "1009": 7
+    },
+    "waves": [
+      {
+        "atMs": 0,
+        "intervalMs": 1242,
+        "amount": 1,
+        "monsterId": 15
+      },
+      {
+        "atMs": 22800,
+        "intervalMs": 1122,
+        "amount": 2,
+        "monsterId": 12
+      },
+      {
+        "atMs": 50000,
+        "intervalMs": 1022,
+        "amount": 2,
+        "monsterId": 16
+      },
+      {
+        "atMs": 79600,
+        "intervalMs": 952,
+        "amount": 2,
+        "monsterId": 15
+      },
+      {
+        "atMs": 111800,
+        "intervalMs": 912,
+        "amount": 2,
+        "monsterId": 17
+      },
+      {
+        "atMs": 141800,
+        "intervalMs": 812,
+        "amount": 2,
+        "monsterId": 16
+      }
+    ],
+    "workshopRewards": {
+      "1009": 14
+    }
+  },
+  "7": {
+    "bossFirstWarningMs": 1050,
+    "bossMonsterId": 27,
+    "bossRecoveryMs": 3050,
+    "bossWarningMs": 975,
+    "durationMs": 165000,
+    "firstClearRewards": {
+      "1002": 750,
+      "1003": 2,
+      "1009": 14
+    },
+    "id": 7,
+    "mapType": "solo",
+    "name": "极寒雷达站",
+    "repeatClearRewards": {
+      "1002": 120,
+      "1009": 8
+    },
+    "waves": [
+      {
+        "atMs": 0,
+        "intervalMs": 1223,
+        "amount": 1,
+        "monsterId": 17
+      },
+      {
+        "atMs": 22200,
+        "intervalMs": 1103,
+        "amount": 2,
+        "monsterId": 18
+      },
+      {
+        "atMs": 49500,
+        "intervalMs": 1003,
+        "amount": 2,
+        "monsterId": 11
+      },
+      {
+        "atMs": 79400,
+        "intervalMs": 933,
+        "amount": 2,
+        "monsterId": 17
+      },
+      {
+        "atMs": 112200,
+        "intervalMs": 893,
+        "amount": 2,
+        "monsterId": 18
+      },
+      {
+        "atMs": 142200,
+        "intervalMs": 793,
+        "amount": 3,
+        "monsterId": 21
+      }
+    ],
+    "workshopRewards": {
+      "1009": 16
+    }
+  },
+  "8": {
+    "bossFirstWarningMs": 1050,
+    "bossMonsterId": 28,
+    "bossRecoveryMs": 3100,
+    "bossWarningMs": 950,
+    "durationMs": 165000,
+    "firstClearRewards": {
+      "1002": 850,
+      "1003": 2,
+      "1009": 16
+    },
+    "id": 8,
+    "mapType": "solo",
+    "name": "熔渣冶炼厂",
+    "repeatClearRewards": {
+      "1002": 135,
+      "1009": 9
+    },
+    "waves": [
+      {
+        "atMs": 0,
+        "intervalMs": 1204,
+        "amount": 1,
+        "monsterId": 19
+      },
+      {
+        "atMs": 21600,
+        "intervalMs": 1284,
+        "amount": 1,
+        "monsterId": 20
+      },
+      {
+        "atMs": 49000,
+        "intervalMs": 984,
+        "amount": 2,
+        "monsterId": 14
+      },
+      {
+        "atMs": 79200,
+        "intervalMs": 914,
+        "amount": 2,
+        "monsterId": 19
+      },
+      {
+        "atMs": 112600,
+        "intervalMs": 874,
+        "amount": 2,
+        "monsterId": 13
+      },
+      {
+        "atMs": 142600,
+        "intervalMs": 774,
+        "amount": 3,
+        "monsterId": 20
+      }
+    ],
+    "workshopRewards": {
+      "1009": 18,
+      "1008": 1
+    }
+  },
+  "9": {
+    "bossFirstWarningMs": 1050,
+    "bossMonsterId": 29,
+    "bossRecoveryMs": 2950,
+    "bossWarningMs": 925,
+    "durationMs": 165000,
+    "firstClearRewards": {
+      "1002": 950,
+      "1003": 2,
+      "1009": 18
+    },
+    "id": 9,
+    "mapType": "solo",
+    "name": "雷鸣变电所",
+    "repeatClearRewards": {
+      "1002": 150,
+      "1009": 10
+    },
+    "waves": [
+      {
+        "atMs": 0,
+        "intervalMs": 1535,
+        "amount": 1,
+        "monsterId": 22
+      },
+      {
+        "atMs": 21000,
+        "intervalMs": 1065,
+        "amount": 2,
+        "monsterId": 17
+      },
+      {
+        "atMs": 48500,
+        "intervalMs": 965,
+        "amount": 2,
+        "monsterId": 21
+      },
+      {
+        "atMs": 79000,
+        "intervalMs": 1245,
+        "amount": 1,
+        "monsterId": 22
+      },
+      {
+        "atMs": 113000,
+        "intervalMs": 855,
+        "amount": 2,
+        "monsterId": 18
+      },
+      {
+        "atMs": 143000,
+        "intervalMs": 755,
+        "amount": 3,
+        "monsterId": 21
+      }
+    ],
+    "workshopRewards": {
+      "1009": 20
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "tables": [
+    {
+      "name": "Items",
+      "key": "ID",
+      "fields": [
+        {"name": "ID", "type": "int64", "min": 1},
+        {"name": "Name", "type": "string", "required": true},
+        {"name": "Note", "type": "string"}
+      ]
+    },
+    {
+      "name": "Offers",
+      "key": "ID",
+      "fields": [
+        {"name": "ID", "type": "int64", "min": 1},
+        {"name": "ItemID", "type": "int64", "ref": "Items"},
+        {"name": "Price", "type": "int64", "min": 0, "max": 100},
+        {"name": "Enabled", "type": "bool"}
+      ]
+    }
+  ]
+}
