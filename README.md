@@ -2,7 +2,8 @@
 
 QuickGame 是一个 Go 多人游戏服务端框架，提供玩家运行时、网络传输、持久化，以及 Protobuf、Excel 配置和玩家模型生成工具。仓库包含可运行的游戏业务示例和 CLI、Fyne、Godot 客户端。
 
-- **试跑 Demo**。在仓库根目录执行 `make smoke-demo`，自动验证登录、心跳和计数器读回 `7`。需要 Go 1.26 或以上、Make 和 Python 3，使用内存存储。
+- **在线试玩**。在浏览器中体验 Cocos Web Demo。 [打开试玩](https://139.159.209.101:50005/)
+- **本地试跑**。在仓库根目录执行 `make smoke-demo`，自动验证登录、心跳和计数器读回 `7`。需要 Go 1.26 或以上、Make 和 Python 3，使用内存存储。
 - **接入自己的游戏**。从最小示例了解如何注册业务协议、玩家状态和配置表，并在独立 Go 模块中引用 Core。 [最小示例](QuickGameBusiness/examples/minimal/README.md) · [多项目接入指南](docs/core/多项目接入指南.md)
 
 ## 本地运行
